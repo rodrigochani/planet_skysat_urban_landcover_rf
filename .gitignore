@@ -1,0 +1,24 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Datos grandes
+data/raw/
+data/vector/
+data/output/
+results/
+*.tif
+*.tiff
+*.zip
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.qmd
+
+# Entornos
+.env
+.venv
+*.log
