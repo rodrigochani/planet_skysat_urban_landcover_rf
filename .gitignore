@@ -22,3 +22,5 @@ results/
 .env
 .venv
 *.log
+data/berlin/
+data/proc/

@@ -1,8 +1,11 @@
 numpy
 pandas
 matplotlib
+scikit-learn
 rasterio
 geopandas
 shapely
-scikit-learn
 tqdm
+requests
+folium
+pyproj
