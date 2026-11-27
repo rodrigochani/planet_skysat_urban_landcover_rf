@@ -19,7 +19,7 @@ Final group project of the **[Machine Learning for Earth Observation and Data Fu
 | Landsat Collection 2 Level-2, surface temperature band | 30 m (thermal sensor at 100 m) | same months |
 | Copernicus Urban Atlas 2018 (EEA) | vector | — |
 
-The Planet imagery was provided for the course and is not redistributed. Only derived classification maps are shown.
+The Planet imagery was provided for the course and is not redistributed. The repository shows only derived classification maps, which contain class labels and no image values. See [Data credits and terms](#data-credits-and-terms).
 
 ## Method
 
@@ -42,7 +42,7 @@ Values are from the team's metrics report. The final slides list the two Berlin 
 
 ![Random Forest land-cover maps](figures/landcover_maps_rf.png)
 
-*Classification maps derived from Planet imagery (© Planet Labs PBC). Axes are in pixels.*
+*Classification maps derived from Planet imagery. Includes copyrighted material of Planet Labs PBC (Image © 2024 Planet Labs PBC). Axes are in pixels.*
 
 ![Kappa vs tree depth, Milan](figures/kappa_vs_depth_milan.png)
 
@@ -90,9 +90,23 @@ pip install -r requirements.txt
 jupyter lab notebooks/
 ```
 
-The notebooks were cleaned for publication: paths were made relative, outputs were cleared, and bugs that would stop execution were fixed (a variable used before it was defined and an undefined name). They were not re-run afterwards because the Planet imagery cannot be shared. The land-surface-temperature analysis was done in Google Earth Engine and is not included.
+The notebooks were cleaned for publication: paths now point to `../data/`, outputs were cleared, and bugs that stopped execution were fixed (a variable used before it was defined, an undefined name and an inconsistent helper name). Because the Planet imagery cannot be shared, they were checked end to end on synthetic rasters and polygons with the same layout. The land-surface-temperature analysis was done in Google Earth Engine and is not included.
 
-## Credits and license
+## Data credits and terms
 
-- Copernicus Urban Atlas 2018 © European Union, Copernicus Land Monitoring Service, European Environment Agency (EEA). Landsat data courtesy of the U.S. Geological Survey. Planet imagery © Planet Labs PBC.
-- Code: MIT License, © 2025 the authors listed above.
+- **Planet SkySat and PlanetScope.** Image © 2024 Planet Labs PBC. The imagery was provided for non-commercial educational use within the course and is not redistributed here. The maps in `figures/` are derivative products that include copyrighted material of Planet Labs PBC. They contain only class labels, so the original imagery cannot be recovered from them.
+- **Copernicus Urban Atlas 2018.** Generated using European Union's Copernicus Land Monitoring Service information; https://doi.org/10.2909/9911fe21-57f6-46fb-ae26-d76e7bb6378f. The authors reclassified the Urban Atlas legend into four classes, so the classes used here are a modified version of the original product. This work is not endorsed by the European Union.
+- **Landsat.** Landsat 8-9 OLI/TIRS Collection 2 Level-2 data courtesy of the U.S. Geological Survey: Earth Resources Observation and Science (EROS) Center (2020), *Landsat 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2* [dataset], https://doi.org/10.5066/P9OGBGM6.
+
+## References
+
+- Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324
+- Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement*, 20(1), 37–46. https://doi.org/10.1177/001316446002000104
+- Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27. https://doi.org/10.1016/j.rse.2017.06.031
+- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
+
+## License
+
+- Code written by the authors: MIT License, © 2025 the authors listed above (see `LICENSE`).
+- Parts of the sample-extraction and GeoTIFF-export code follow tutorial material from the authors' coursework. Those parts remain the property of their original authors.
+- Third-party data keep their own terms (see above).
